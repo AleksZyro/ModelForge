@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "api", "api", "{24C1D6E0-938D-4335-9751-A7F4402A68E0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModelForge.Api", "api\ModelForge.Api\ModelForge.Api.csproj", "{2CEDC3D5-2A2C-4474-9BAF-BEA00DA094FB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModelForge.Api.Tests", "api\ModelForge.Api.Tests\ModelForge.Api.Tests.csproj", "{F5E64DF9-FBD7-4228-8F4D-7EF573E05024}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2CEDC3D5-2A2C-4474-9BAF-BEA00DA094FB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2CEDC3D5-2A2C-4474-9BAF-BEA00DA094FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2CEDC3D5-2A2C-4474-9BAF-BEA00DA094FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2CEDC3D5-2A2C-4474-9BAF-BEA00DA094FB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5E64DF9-FBD7-4228-8F4D-7EF573E05024}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5E64DF9-FBD7-4228-8F4D-7EF573E05024}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5E64DF9-FBD7-4228-8F4D-7EF573E05024}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5E64DF9-FBD7-4228-8F4D-7EF573E05024}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{2CEDC3D5-2A2C-4474-9BAF-BEA00DA094FB} = {24C1D6E0-938D-4335-9751-A7F4402A68E0}
+		{F5E64DF9-FBD7-4228-8F4D-7EF573E05024} = {24C1D6E0-938D-4335-9751-A7F4402A68E0}
+	EndGlobalSection
+EndGlobal
