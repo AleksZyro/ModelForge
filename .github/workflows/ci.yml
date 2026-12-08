@@ -26,7 +26,7 @@ jobs:
         run: dotnet build api/ModelForge.Api/ModelForge.Api.csproj --configuration Release
 
       - name: Run API tests
-        run: dotnet test api/ModelForge.Api.Tests/ModelForge.Api.Tests.csproj --configuration Release --no-build --logger "console;verbosity=minimal"
+        run: dotnet test api/ModelForge.Api.Tests/ModelForge.Api.Tests.csproj --configuration Release --logger "console;verbosity=minimal"
 
       - name: Verify EF migrations
         run: dotnet tool run dotnet-ef migrations script --project api/ModelForge.Api/ModelForge.Api.csproj --startup-project api/ModelForge.Api/ModelForge.Api.csproj --idempotent -o /tmp/modelforge.sql

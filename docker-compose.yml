@@ -20,7 +20,8 @@ services:
       context: ./api
       dockerfile: Dockerfile
     environment:
-      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      Application__SeedDemoData:
       ASPNETCORE_URLS: http://+:8080
       ConnectionStrings__Database: Host=postgres;Port=5432;Database=${POSTGRES_DB:-modelforge};Username=${POSTGRES_USER:-modelforge};Password=${POSTGRES_PASSWORD:-modelforge}
       Application__FrontendUrl: http://localhost:3000
@@ -44,6 +45,7 @@ services:
       context: ./worker
       dockerfile: Dockerfile
     environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
       DATABASE_CONNECTION_STRING: postgresql://${POSTGRES_USER:-modelforge}:${POSTGRES_PASSWORD:-modelforge}@postgres:5432/${POSTGRES_DB:-modelforge}
       ENCRYPTION_KEY: ${ENCRYPTION_KEY:-0123456789abcdef0123456789abcdef}
       ENABLE_LOCAL_PROVIDERS: ${ENABLE_LOCAL_PROVIDERS:-true}

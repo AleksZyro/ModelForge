@@ -12,10 +12,15 @@ public sealed class DbSeeder(ModelForgeDbContext dbContext, IOptions<Application
     public async Task SeedAsync(CancellationToken cancellationToken)
     {
         var options = applicationOptions.Value;
+        await EnsureApplicationSettingsAsync(cancellationToken);
+        if (!options.SeedDemoData)
+        {
+            return;
+        }
+
         var demoUser = await EnsureDemoUserAsync(options, cancellationToken);
         var models = await EnsureDemoModelsAsync(demoUser, cancellationToken);
         var suites = await EnsureDemoSuitesAsync(demoUser, cancellationToken);
-        await EnsureApplicationSettingsAsync(cancellationToken);
         await EnsureDemoRunAsync(demoUser, models, suites.First(), cancellationToken);
     }
 

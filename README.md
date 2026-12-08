@@ -63,7 +63,7 @@ Worker:
 ```bash
 python3 -m pip install -e 'worker[dev]'
 python3 -m pytest worker/tests
-uvicorn main:app --app-dir worker/app --host 0.0.0.0 --port 8090
+ASPNETCORE_ENVIRONMENT=Development uvicorn main:app --app-dir worker/app --host 0.0.0.0 --port 8090
 ```
 
 Database migrations:
