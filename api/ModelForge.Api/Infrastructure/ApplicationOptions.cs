@@ -5,6 +5,7 @@ public sealed class ApplicationOptions
     public string FrontendUrl { get; set; } = "http://localhost:3000";
     public bool EnableLocalProviders { get; set; } = true;
     public string Version { get; set; } = "1.0.0-dev";
+    public bool SeedDemoData { get; set; }
     public string DemoUserEmail { get; set; } = "demo@modelforge.local";
     public string DemoUserPassword { get; set; } = "ModelForge123!";
 }

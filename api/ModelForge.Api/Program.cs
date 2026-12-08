@@ -6,6 +6,7 @@ using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.Extensions.Options;
 using ModelForge.Api.Infrastructure;
 using ModelForge.Api.Validators;
 using Serilog;
@@ -137,6 +138,12 @@ builder.Services.AddScoped<DbSeeder>();
 builder.Services.AddHostedService<RunProgressBroadcastService>();
 
 var app = builder.Build();
+
+if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing"))
+{
+    StartupSecrets.Validate(app.Services.GetRequiredService<IOptions<JwtOptions>>().Value,
+        app.Services.GetRequiredService<IOptions<EncryptionOptions>>().Value);
+}
 
 app.UseSerilogRequestLogging();
 app.UseMiddleware<ExceptionHandlingMiddleware>();

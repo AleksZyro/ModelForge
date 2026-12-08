@@ -19,6 +19,7 @@ public sealed class TestAppFactory : WebApplicationFactory<Program>, IAsyncLifet
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
+        builder.UseSetting("Application:SeedDemoData", "true");
 
         builder.ConfigureServices(services =>
         {
