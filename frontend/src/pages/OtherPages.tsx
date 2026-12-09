@@ -88,7 +88,9 @@ export function ReportPage() {
 
       <div className="split-columns">
         <Card title="Ranking" subtitle="Final weighted leaderboard for this run.">
-          <div className="table-wrap">
+          {report.comparison.rankings.length === 0 ? (
+            <EmptyState title="No ranked models" description="The report contains no scores for ranking models." />
+          ) : <div className="table-wrap">
             <table>
               <thead>
                 <tr>
@@ -113,11 +115,13 @@ export function ReportPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </div>}
         </Card>
 
         <Card title="Category performance" subtitle="Average score per benchmark category in the exported report.">
-          <div className="chart-frame">
+          {report.categoryScores.length === 0 ? (
+            <EmptyState title="No category scores" description="Category averages are available after benchmark evaluation." />
+          ) : <div className="chart-frame">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={report.categoryScores}>
                 <CartesianGrid stroke="rgba(255,255,255,0.08)" vertical={false} />
@@ -127,7 +131,7 @@ export function ReportPage() {
                 <Bar dataKey="value" fill="#79f2c0" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
-          </div>
+          </div>}
         </Card>
       </div>
 

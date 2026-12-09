@@ -62,3 +62,13 @@ it('allows reviewing responses beyond the first page', async () => {
   expect(screen.getByText('Response 12')).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: /show more responses/i })).not.toBeInTheDocument()
 })
+
+it('provides separate empty states for ranking and category data', async () => {
+  vi.mocked(api.getReport).mockResolvedValue(fixture())
+  renderWithProviders(<ReportPage />)
+
+  expect(await screen.findByRole('heading', { name: 'No ranked models' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'No category scores' })).toBeInTheDocument()
+  expect(screen.queryByRole('table')).not.toBeInTheDocument()
+  expect(screen.getByRole('link', { name: /export json/i })).toBeInTheDocument()
+})
