@@ -638,7 +638,13 @@ export function ComparePage() {
   const [speedWeight, setSpeedWeight] = useState(30)
   const [stabilityWeight, setStabilityWeight] = useState(30)
 
+  const weights = [qualityWeight, speedWeight, stabilityWeight]
+  const total = weights.reduce((sum, weight) => sum + weight, 0)
+  const validWeights = profile !== 'Custom' || (
+    weights.every((weight) => Number.isInteger(weight) && weight >= 0 && weight <= 100) && total === 100
+  )
   const comparisonQuery = useQuery({
+    enabled: validWeights,
     queryKey: ['comparison', id, profile, qualityWeight, speedWeight, stabilityWeight],
     queryFn: () => {
       const params = new URLSearchParams({ profile })
@@ -675,20 +681,22 @@ export function ComparePage() {
           {profile === 'Custom' ? (
             <>
               <InlineField label="Quality %">
-                <input type="number" value={qualityWeight} onChange={(event) => setQualityWeight(Number(event.target.value))} />
+                <input type="number" min={0} max={100} step={1} value={qualityWeight} onChange={(event) => setQualityWeight(Number(event.target.value))} />
               </InlineField>
               <InlineField label="Speed %">
-                <input type="number" value={speedWeight} onChange={(event) => setSpeedWeight(Number(event.target.value))} />
+                <input type="number" min={0} max={100} step={1} value={speedWeight} onChange={(event) => setSpeedWeight(Number(event.target.value))} />
               </InlineField>
               <InlineField label="Stability %">
-                <input type="number" value={stabilityWeight} onChange={(event) => setStabilityWeight(Number(event.target.value))} />
+                <input type="number" min={0} max={100} step={1} value={stabilityWeight} onChange={(event) => setStabilityWeight(Number(event.target.value))} />
               </InlineField>
             </>
           ) : null}
         </div>
       </Card>
 
-      {comparisonQuery.isLoading ? (
+      {!validWeights ? (
+        <p role="status">Enter whole percentages from 0 to 100 with a total of 100% (currently {total}%).</p>
+      ) : comparisonQuery.isLoading ? (
         <LoadingState label="Loading comparison…" />
       ) : comparisonQuery.isError || !comparison ? (
         <ErrorState

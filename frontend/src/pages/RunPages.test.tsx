@@ -240,3 +240,19 @@ it('keeps the ranking profile selector visible during an error and allows recove
   await user.selectOptions(screen.getByRole('combobox', { name: 'Profile' }), 'Quality')
   expect(await screen.findByText(/Profile: Quality/)).toBeInTheDocument()
 })
+
+it('does not send a comparison request for an invalid custom total', async () => {
+  const user = userEvent.setup()
+  const getComparison = vi.mocked(api.getComparison)
+  getComparison.mockClear().mockResolvedValue({
+    runId: 'run-1', profile: 'Custom', weights: { quality: 40, speed: 30, stability: 30 },
+    rankings: [], caseComparisons: [],
+  })
+  renderWithProviders(<ComparePage />)
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Profile' }), 'Custom')
+  await screen.findByText(/Profile: Custom/)
+  const before = getComparison.mock.calls.length
+  await user.clear(screen.getByRole('spinbutton', { name: 'Quality %' }))
+  expect(await screen.findByText(/currently 60%/)).toBeInTheDocument()
+  expect(getComparison.mock.calls).toHaveLength(before)
+})
