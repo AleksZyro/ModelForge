@@ -73,18 +73,10 @@ export function ReportPage() {
         description={`Run completed with ${report.run.models.length} models and ${report.run.results.length} stored responses.`}
         actions={
           <>
-            <a href={api.getReportJsonUrl(id)} target="_blank" rel="noreferrer">
-              <Button tone="ghost">JSON</Button>
-            </a>
-            <a href={api.getReportCsvUrl(id)} target="_blank" rel="noreferrer">
-              <Button tone="ghost">CSV</Button>
-            </a>
-            <a href={api.getReportMarkdownUrl(id)} target="_blank" rel="noreferrer">
-              <Button tone="ghost">Markdown</Button>
-            </a>
-            <a href={api.getReportPrintUrl(id)} target="_blank" rel="noreferrer">
-              <Button>Print</Button>
-            </a>
+            <a className="button button-ghost" href={api.getReportJsonUrl(id)} target="_blank" rel="noreferrer" aria-label="Export JSON (opens in a new tab)">JSON</a>
+            <a className="button button-ghost" href={api.getReportCsvUrl(id)} target="_blank" rel="noreferrer" aria-label="Export CSV (opens in a new tab)">CSV</a>
+            <a className="button button-ghost" href={api.getReportMarkdownUrl(id)} target="_blank" rel="noreferrer" aria-label="Export Markdown (opens in a new tab)">Markdown</a>
+            <a className="button button-primary" href={api.getReportPrintUrl(id)} target="_blank" rel="noreferrer" aria-label="Open printable report in a new tab">Print</a>
           </>
         }
       />
