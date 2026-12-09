@@ -225,3 +225,18 @@ describe('Run pages', () => {
     expect(screen.getByText('ModelForge Accurate')).toBeInTheDocument()
   })
 })
+
+it('keeps the ranking profile selector visible during an error and allows recovery', async () => {
+  const user = userEvent.setup()
+  vi.mocked(api.getComparison).mockRejectedValueOnce(new Error('Comparison rejected'))
+    .mockResolvedValueOnce({
+      runId: 'run-1', profile: 'Quality', weights: { quality: 70, speed: 15, stability: 15 },
+      rankings: [], caseComparisons: [],
+    })
+
+  renderWithProviders(<ComparePage />)
+
+  expect(await screen.findByText('Comparison rejected')).toBeInTheDocument()
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Profile' }), 'Quality')
+  expect(await screen.findByText(/Profile: Quality/)).toBeInTheDocument()
+})

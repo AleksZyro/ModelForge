@@ -22,7 +22,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { z } from 'zod'
 import { useToast } from '../app/toast'
 import { api } from '../lib/api'
-import type { RankingProfile } from '../lib/types'
+import type { RankingProfile, RunComparison } from '../lib/types'
 import {
   Button,
   Card,
@@ -651,26 +651,7 @@ export function ComparePage() {
     },
   })
 
-  if (comparisonQuery.isLoading) {
-    return <LoadingState label="Loading comparison…" />
-  }
-
-  if (comparisonQuery.isError || !comparisonQuery.data) {
-    return (
-      <ErrorState
-        message={comparisonQuery.error?.message ?? 'Comparison not found.'}
-        onRetry={() => void comparisonQuery.refetch()}
-      />
-    )
-  }
-
   const comparison = comparisonQuery.data
-  const radarData = comparison.rankings.map((entry) => ({
-    model: entry.displayName,
-    quality: entry.qualityScore,
-    speed: entry.speedScore,
-    stability: entry.stabilityScore,
-  }))
 
   return (
     <div className="panel-grid">
@@ -707,6 +688,28 @@ export function ComparePage() {
         </div>
       </Card>
 
+      {comparisonQuery.isLoading ? (
+        <LoadingState label="Loading comparison…" />
+      ) : comparisonQuery.isError || !comparison ? (
+        <ErrorState
+          message={comparisonQuery.error?.message ?? 'Comparison not found.'}
+          onRetry={() => void comparisonQuery.refetch()}
+        />
+      ) : <ComparisonResults comparison={comparison} />}
+    </div>
+  )
+}
+
+function ComparisonResults({ comparison }: { comparison: RunComparison }) {
+  const radarData = comparison.rankings.map((entry) => ({
+    model: entry.displayName,
+    quality: entry.qualityScore,
+    speed: entry.speedScore,
+    stability: entry.stabilityScore,
+  }))
+
+  return (
+    <>
       <div className="split-columns">
         <Card title="Radar chart" subtitle="Quality, speed and stability profiles side by side.">
           <div className="chart-frame">
@@ -768,7 +771,7 @@ export function ComparePage() {
           </table>
         </div>
       </Card>
-    </div>
+    </>
   )
 }
 
