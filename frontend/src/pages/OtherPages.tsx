@@ -127,6 +127,9 @@ export function ReportPage() {
       </div>
 
       <Card title="Responses and evaluation details" subtitle="Use the dedicated report export links for the full dataset.">
+        {report.run.results.length === 0 ? (
+          <EmptyState title="No stored responses" description="This run has no response data available to review." />
+        ) : null}
         <div className="stack">
           {report.run.results.slice(0, 12).map((result) => (
             <Card

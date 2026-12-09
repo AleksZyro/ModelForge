@@ -34,3 +34,15 @@ it('renders each export option as one native link without a nested button', asyn
   expect(screen.getByRole('link', { name: /export markdown/i })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: /printable report/i })).toBeInTheDocument()
 })
+
+it('explains an empty response section and keeps report exports available', async () => {
+  vi.mocked(api.getReport).mockResolvedValue(fixture())
+  renderWithProviders(<ReportPage />)
+
+  expect(await screen.findByRole('heading', { name: 'No stored responses' })).toBeInTheDocument()
+  expect(screen.getByText('This run has no response data available to review.')).toBeInTheDocument()
+  const exportLink = screen.getByRole('link', { name: /export csv/i })
+  expect(exportLink).toBeEnabled()
+  expect(exportLink).toHaveAttribute('href', api.getReportCsvUrl('run-1'))
+  expect(screen.queryByText('Outcome')).not.toBeInTheDocument()
+})
