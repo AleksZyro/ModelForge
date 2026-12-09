@@ -238,7 +238,7 @@ it('keeps the ranking profile selector visible during an error and allows recove
 
   expect(await screen.findByText('Comparison rejected')).toBeInTheDocument()
   await user.selectOptions(screen.getByRole('combobox', { name: 'Profile' }), 'Quality')
-  expect(await screen.findByText(/Profile: Quality/)).toBeInTheDocument()
+  expect(await screen.findByText('No model rankings yet')).toBeInTheDocument()
 })
 
 it('does not send a comparison request for an invalid custom total', async () => {
@@ -250,9 +250,21 @@ it('does not send a comparison request for an invalid custom total', async () =>
   })
   renderWithProviders(<ComparePage />)
   await user.selectOptions(screen.getByRole('combobox', { name: 'Profile' }), 'Custom')
-  await screen.findByText(/Profile: Custom/)
+  await screen.findByText('No model rankings yet')
   const before = getComparison.mock.calls.length
   await user.clear(screen.getByRole('spinbutton', { name: 'Quality %' }))
   expect(await screen.findByText(/currently 60%/)).toBeInTheDocument()
   expect(getComparison.mock.calls).toHaveLength(before)
+})
+
+it('shows a useful empty comparison state instead of chart shells', async () => {
+  vi.mocked(api.getComparison).mockResolvedValue({
+    runId: 'run-1', profile: 'Balanced', weights: { quality: 40, speed: 30, stability: 30 },
+    rankings: [], caseComparisons: [],
+  })
+
+  renderWithProviders(<ComparePage />)
+  expect(await screen.findByText('No model rankings yet')).toBeInTheDocument()
+  expect(screen.queryByText('Radar chart')).not.toBeInTheDocument()
+  expect(screen.getByRole('combobox', { name: 'Profile' })).toBeEnabled()
 })

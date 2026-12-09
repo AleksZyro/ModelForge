@@ -709,6 +709,9 @@ export function ComparePage() {
 }
 
 function ComparisonResults({ comparison }: { comparison: RunComparison }) {
+  if (comparison.rankings.length === 0) {
+    return <EmptyState title="No model rankings yet" description="Rankings appear as benchmark results become available." />
+  }
   const radarData = comparison.rankings.map((entry) => ({
     model: entry.displayName,
     quality: entry.qualityScore,
