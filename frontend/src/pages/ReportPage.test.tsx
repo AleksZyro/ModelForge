@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { vi } from 'vitest'
 import { api } from '../lib/api'
 import type { ReportExport, RunResult } from '../lib/types'
@@ -45,4 +46,19 @@ it('explains an empty response section and keeps report exports available', asyn
   expect(exportLink).toBeEnabled()
   expect(exportLink).toHaveAttribute('href', api.getReportCsvUrl('run-1'))
   expect(screen.queryByText('Outcome')).not.toBeInTheDocument()
+})
+
+it('allows reviewing responses beyond the first page', async () => {
+  const results = Array.from({ length: 13 }, (_, index) => ({
+    resultId: `result-${index}`, caseName: `Case ${index}`, modelDisplayName: 'Local fixture',
+    overallScore: 80, durationMs: 140, responseText: `Response ${index}`, evaluationDetails: [],
+  } as RunResult))
+  vi.mocked(api.getReport).mockResolvedValue(fixture(results))
+  renderWithProviders(<ReportPage />)
+
+  const more = await screen.findByRole('button', { name: /show more responses/i })
+  expect(screen.queryByText('Response 12')).not.toBeInTheDocument()
+  await userEvent.setup().click(more)
+  expect(screen.getByText('Response 12')).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: /show more responses/i })).not.toBeInTheDocument()
 })

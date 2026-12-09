@@ -9,6 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useParams } from 'react-router-dom'
 import { z } from 'zod'
@@ -43,8 +44,12 @@ const playgroundSchema = z.object({
   maxTokens: z.number().min(16).max(4096),
 })
 
+const REPORT_RESPONSE_BATCH = 12
+
 export function ReportPage() {
   const { id = '' } = useParams()
+  const [responseWindow, setResponseWindow] = useState<{ id: string; limit: number } | null>(null)
+  const responseLimit = responseWindow?.id === id ? responseWindow.limit : REPORT_RESPONSE_BATCH
   const reportQuery = useQuery({
     queryKey: ['report', id],
     queryFn: () => api.getReport(id),
@@ -131,7 +136,7 @@ export function ReportPage() {
           <EmptyState title="No stored responses" description="This run has no response data available to review." />
         ) : null}
         <div className="stack">
-          {report.run.results.slice(0, 12).map((result) => (
+          {report.run.results.slice(0, responseLimit).map((result) => (
             <Card
               key={result.resultId}
               title={`${result.caseName} · ${result.modelDisplayName}`}
@@ -163,6 +168,11 @@ export function ReportPage() {
             </Card>
           ))}
         </div>
+        {report.run.results.length > responseLimit ? (
+          <Button tone="ghost" onClick={() => setResponseWindow({ id, limit: responseLimit + REPORT_RESPONSE_BATCH })}>
+            Show more responses ({report.run.results.length - responseLimit} remaining)
+          </Button>
+        ) : null}
       </Card>
     </div>
   )
