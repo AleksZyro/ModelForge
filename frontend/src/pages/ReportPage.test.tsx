@@ -17,7 +17,53 @@ vi.mock('react-router-dom', async () => {
 
 function fixture(results: RunResult[] = []): ReportExport {
   return {
-    run: { id: 'run-1', name: 'Fixture report', status: 'Completed', models: [], results } as ReportExport['run'],
+    run: {
+      id: 'run-1',
+      name: 'Fixture report',
+      status: 'Completed',
+      cancellationRequested: false,
+      suite: {
+        id: 'suite-1',
+        name: 'Fixture suite',
+        description: '',
+        category: 'general',
+        tags: [],
+        visibility: 'Private',
+        caseCount: results.length,
+        creator: {
+          id: 'user-1',
+          email: 'fixture@example.test',
+          displayName: 'Fixture author',
+          role: 'User',
+          isDemo: false,
+          settings: {
+            theme: 'dark', preferredRankingProfile: 'Balanced', enableLocalProviders: true,
+            defaultTemperature: 0.4, defaultMaxTokens: 768,
+          },
+        },
+        createdAt: '',
+        updatedAt: '',
+      },
+      jobCounts: {
+        total: results.length, completed: results.length, successful: results.length,
+        failed: 0, queued: 0, running: 0, retrying: 0, cancelled: 0,
+      },
+      temperature: 0.4,
+      topP: 1,
+      maxTokens: 768,
+      repetitions: 1,
+      requestTimeoutSeconds: 45,
+      useStreaming: false,
+      parallelism: 1,
+      stopSequences: [],
+      rankingProfile: 'Balanced',
+      createdAt: '',
+      lastActivityAt: '',
+      estimatedCost: 0,
+      estimatedDurationSeconds: 0,
+      models: [],
+      results,
+    },
     comparison: { runId: 'run-1', profile: 'Balanced', weights: { quality: 40, speed: 30, stability: 30 }, rankings: [], caseComparisons: [] },
     categoryScores: [],
   }
@@ -49,10 +95,31 @@ it('explains an empty response section and keeps report exports available', asyn
 })
 
 it('allows reviewing responses beyond the first page', async () => {
-  const results = Array.from({ length: 13 }, (_, index) => ({
-    resultId: `result-${index}`, caseName: `Case ${index}`, modelDisplayName: 'Local fixture',
-    overallScore: 80, durationMs: 140, responseText: `Response ${index}`, evaluationDetails: [],
-  } as RunResult))
+  const results = Array.from({ length: 13 }, (_, index): RunResult => ({
+    resultId: `result-${index}`,
+    jobId: `job-${index}`,
+    caseId: `case-${index}`,
+    caseName: `Case ${index}`,
+    category: 'general',
+    modelId: 'model-1',
+    modelDisplayName: 'Local fixture',
+    responseText: `Response ${index}`,
+    responseFormat: 'text',
+    isSuccess: true,
+    httpStatusCode: 200,
+    durationMs: 140,
+    timeToFirstTokenMs: 50,
+    inputTokens: 10,
+    outputTokens: 10,
+    totalTokens: 20,
+    tokensPerSecond: 71,
+    tokensEstimated: false,
+    qualityScore: 80,
+    speedScore: 80,
+    stabilityScore: 80,
+    overallScore: 80,
+    evaluationDetails: [],
+  }))
   vi.mocked(api.getReport).mockResolvedValue(fixture(results))
   renderWithProviders(<ReportPage />)
 
